@@ -4,7 +4,7 @@ import http from 'node:http';
 import { TOPICS, makeQuestion, mark, parseAnswer, plainSum, quiz, rng } from '../src/maths.js';
 import { check, explain } from '../src/tutor.js';
 import { DANGER_REPLY, GROWN_UP_REPLY, PRIVATE_REPLY, screen } from '../src/safe.js';
-import { NO_AI, NO_FACT, answer, reject } from '../src/ask.js';
+import { AI_OFF, ASK_PERSON, NO_AI, NO_FACT, answer, reject } from '../src/ask.js';
 import { CHECKED, LIBRARY, find } from '../src/library.js';
 import { ENGLISH } from '../src/english.js';
 import { summary, toCsv, validCode, learner } from '../src/progress.js';
@@ -95,14 +95,16 @@ test('names, dates and counts are never left to the AI, and its bad replies are 
   let asked = 0, reply = 'Birds have wings and light bones. They push air down to go up.';
   const s = http.createServer((q, r) => { asked++; r.setHeader('content-type', 'application/json'); r.end(JSON.stringify({ choices: [{ message: { content: reply } }] })); });
   await new Promise(f => s.listen(0, f)); const base = `http://127.0.0.1:${s.address().port}`;
-  for (const q of ['Who was the first president of Ghana?', 'When did World War 2 end?', 'How many bones are in the body?', 'What is the capital of Ghana?', 'Is the moon made of cheese?', 'What was the name of the first king of Benin?', 'please tell me who made the car']) {
-    const x = await answer(q, { base }); assert.equal(x.text, NO_FACT, q);
+  for (const q of ['Who was the first president of Ghana?', 'When did World War 2 end?', 'How many bones are in the body?', 'What is the capital of Ghana?', 'Is the moon made of cheese?', 'What was the name of the first king of Benin?', 'please tell me who made the car', 'What does Nigeria export?', 'Why did Mungo Park travel?']) {
+    const x = await answer(q, { base, ai: true }); assert.equal(x.text, NO_FACT, q);
   }
+  for (const q of ['Should I tell my secret to someone online?', 'can i meet my internet friend', 'What do I do if my friend is angry?', 'What does stranger mean?']) assert.equal((await answer(q, { base, ai: true })).text, ASK_PERSON, q);
   assert.equal(asked, 0);
-  assert.equal((await answer('How do birds fly?', { base })).source, 'ai');
-  for (reply of ['', 'See https://example.com', 'Birds fly up high. Birds fly up high.', 'x'.repeat(1300), 'Go and buy tramadol.']) assert.equal((await answer('How do birds fly?', { base })).source, 'none', reply.slice(0, 30));
+  assert.equal((await answer('How do bees make honey?', { base })).text, AI_OFF); assert.equal(asked, 0);
+  assert.equal((await answer('How do bees make honey?', { base, ai: true })).source, 'ai');
+  for (reply of ['', 'See https://example.com', 'Birds fly up high. Birds fly up high.', 'x'.repeat(1300), 'Go and buy tramadol.', 'A brave child can walk alone to the street at night.']) assert.equal((await answer('How do bees make honey?', { base, ai: true })).source, 'none', reply.slice(0, 30));
   s.closeAllConnections(); s.close();
-  assert.equal((await answer('How do birds fly?', { base: 'http://127.0.0.1:1' })).text, NO_AI);
+  assert.equal((await answer('How do bees make honey?', { base: 'http://127.0.0.1:1', ai: true })).text, NO_AI);
 });
 test('English items have three different choices', () => {
   for (const items of Object.values(ENGLISH)) for (const [q, c, why] of items) { assert.equal(new Set(c).size, 3, q); assert.ok(why); }

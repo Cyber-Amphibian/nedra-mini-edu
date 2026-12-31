@@ -38,10 +38,11 @@ export async function modelReady(base = '/llm') {
 }
 
 // Always returns something true: the model's wording if it passes the check, else the worked steps.
-export async function explain(question, idea, ask = '', base = '/llm') {
+export async function explain(question, idea, ask = '', base = '/llm', ai = true) {
   const fixed = ask && screen(ask);
   if (fixed) return { source: 'fixed', text: fixed };
   const steps = { source: 'steps', text: question.steps.join('\n') };
+  if (!ai) return { ...steps, why: 'AI is off' };
   try {
     const r = await fetch(base + '/v1/chat/completions', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(180000),

@@ -1,5 +1,5 @@
 // Keeps the lessons working after the first visit, with no internet.
-const NAME = 'nedra-mini-edu-1';
+const NAME = 'nedra-mini-edu-2';
 const FILES = ['./', 'index.html', 'style.css', 'src/app.js', 'src/maths.js', 'src/tutor.js', 'src/progress.js', 'src/safe.js', 'src/ask.js', 'src/library.js', 'src/english.js'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())));

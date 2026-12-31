@@ -30,6 +30,16 @@ function start() {
 function choice(name, about, go) { const b = el('button', '', { type: 'button', class: 'choice', onclick: go }); b.append(el('strong', name), el('span', about)); return b; }
 
 let adult = false;
+let aiOn = false; // Off every time the page opens, until a grown-up turns it on.
+function aiSwitch() {
+  const box = el('div', '', { class: 'ai-switch' });
+  const draw = asking => box.replaceChildren(...(aiOn
+    ? [el('p', 'AI answers are on. Please stay nearby and check them together.'), button('Turn AI answers off', () => { aiOn = false; draw(); }, 'small')]
+    : asking
+      ? [el('p', 'For grown-ups only. When there is no written answer, a small AI on this computer will try. It can be wrong. Stay nearby and check its answers together.'), button('I am a grown-up. Turn it on', () => { aiOn = true; draw(); }, 'small'), button('Keep it off', () => draw(), 'small')]
+      : [el('p', 'AI answers are off. Only written answers are shown.'), button('Grown-ups: turn on AI answers', () => draw(true), 'small')]));
+  draw(); return box;
+}
 const LABEL = {
   checked: 'Checked by a teacher', written: 'Written answer, not from the AI. A teacher has not checked it yet', code: 'Worked out by code',
   ai: 'AI answer, not checked', none: 'No checked answer', fixed: 'Please read this',
@@ -40,7 +50,7 @@ function askPage() {
   const send = async q => {
     input.value = '';
     out.replaceChildren(el('p', q, { class: 'asked' }), el('p', 'Thinking. On an older computer this can take a minute or two.'));
-    const x = await answer(q, { adult });
+    const x = await answer(q, { adult, ai: aiOn });
     out.replaceChildren(el('p', q, { class: 'asked' }), el('h2', LABEL[x.source], { class: x.source }), ...x.text.split('\n').filter(l => l.trim()).map(l => el('p', l.replace(/\*\*/g, ''))));
     if (x.source === 'ai') out.append(el('p', MISTAKES, { class: 'note' }));
     if (x.near?.length) out.append(el('p', 'You can also ask:'), ...x.near.map(n => button(n, () => send(n), 'small')));
@@ -51,7 +61,7 @@ function askPage() {
   const pick = () => who.replaceChildren(...[['Explain for a child', false], ['Explain for an adult', true]].map(([t, v]) => el('button', t, { type: 'button', class: 'small', 'aria-pressed': String(adult === v), onclick: () => { adult = v; pick(); } })));
   pick();
   const ideas = el('div'); for (const e of shuffle(LIBRARY).slice(0, 4)) ideas.append(button(e[1], () => send(e[1]), 'small'));
-  show(el('h1', 'Ask Nedra'), el('p', "Don't type your name, address, school or phone number."), who, f, out, el('p', 'Try one of these:'), ideas, el('p', MISTAKES, { class: 'note' }), button('Back', start, 'plain'));
+  show(el('h1', 'Ask Nedra'), el('p', "Don't type your name, address, school or phone number."), who, f, out, el('p', 'Try one of these:'), ideas, aiSwitch(), button('Back', start, 'plain'));
 }
 
 function englishStart() {
@@ -138,7 +148,7 @@ function practise(topic) {
   const out = el('div', '', { class: 'out', 'aria-live': 'polite' });
   const help = async ask => {
     out.replaceChildren(el('p', 'Thinking...'));
-    const x = await explain(q, t.idea, ask);
+    const x = await explain(q, t.idea, ask, undefined, aiOn);
     if (x.source in me.explained) { me.explained[x.source]++; store.save(data); }
     const label = { model: 'Explained by the AI on this computer', steps: 'Worked steps', fixed: 'Please read this' }[x.source];
     out.replaceChildren(el('h2', label), ...x.text.split('\n').filter(Boolean).map(l => el('p', l)));

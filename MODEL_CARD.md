@@ -18,5 +18,6 @@ This exam is not a school maths exam, and was written and scored by Nefoxion.
 
 - It is not reliable at sums, so Nedra Mini Edu never lets it work out or mark an answer.
 - It failed an emergency question about choking. Nedra Mini Edu answers danger messages with a fixed reply instead.
+- In Nedra Mini Edu, 4 of its 19 answers to new questions were wrong or unsuitable (our own check, 31 December 2026). It gives worse answers when asked for examples or comparisons.
 - It can repeat itself and can state wrong facts. Nedra Mini Edu does not ask it for names, dates or numbers, hides replies that repeat, and labels the rest. Do not give it to children as an open chat with no adult nearby.
 - Yoruba and Nigerian Pidgin are weaker than English. This version of Nedra Mini Edu uses English only.
