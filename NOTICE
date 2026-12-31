@@ -1,0 +1,14 @@
+Nedra Mini Edu
+Copyright 2026 Nefoxion Technologies Limited
+Licensed under the Apache License 2.0.
+
+src/safe.js is shared with Arithnexa, also by Nefoxion Technologies Limited (Apache 2.0).
+
+The model (nedra-mini-2b-v6) is a separate download. It is fine-tuned from Qwen3.5 2B
+by the Qwen team (Apache License 2.0). Training data included:
+- Nefoxion's own reviewed examples
+- Aya Dataset, Yoruba part (Apache 2.0)
+- Google SMOL (CC BY 4.0)
+- FLORES+ and Belebele (CC BY-SA 4.0)
+
+The model is run with llama.cpp (MIT licence).

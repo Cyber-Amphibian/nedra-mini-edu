@@ -1,0 +1,1 @@
+{ "name": "nedra-mini-edu", "version": "0.2.0", "description": "Free, offline learning helper: general knowledge, English and maths", "type": "module", "license": "Apache-2.0", "scripts": { "test": "node --test" } }
