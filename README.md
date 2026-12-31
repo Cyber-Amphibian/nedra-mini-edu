@@ -37,7 +37,7 @@ For AI answers, open Nedra Mini first, or start the model with [llama.cpp](https
 llama-server -m nedra-mini-2b-v6-q4_k_m.gguf --port 8081 --jinja
 ```
 
-See [MODEL_CARD.md](MODEL_CARD.md). Without the AI, everything else still works.
+The model is open too. [MODEL_CARD.md](MODEL_CARD.md) has the download link, licence and known problems. Without the AI, everything else still works.
 
 ## Help us check the answers
 

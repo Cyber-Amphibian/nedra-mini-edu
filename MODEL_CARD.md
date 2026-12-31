@@ -3,6 +3,9 @@
 - **Base:** Qwen3.5 2B, Apache 2.0. Fine-tuned by Nefoxion Technologies Limited.
 - **File:** `nedra-mini-2b-v6-q4_k_m.gguf`, 1,285,213,152 bytes
 - **SHA-256:** `2c7b4e258aeae0c659d23404718fb6b4f840f9e81a6961d0a8f967e73601cb23`
+- **Licence:** Apache 2.0. Copyright 2026 Nefoxion Technologies Limited.
+- **Download (1.29 GB):** https://downloads.nefoxion.tech/nedra-mini/1.0.0/nedra-mini-2b-v6-q4_k_m.gguf
+- **Training data included:** Nefoxion's own reviewed examples, the Yoruba part of the Aya Dataset (Apache 2.0), Google SMOL (CC BY 4.0), and FLORES+ and Belebele (CC BY-SA 4.0).
 - **Use here:** explaining general ideas in simple words, with a label that says the answer is not checked, and rewording maths that code has already solved.
 
 ## Test results (22 December 2026, Nefoxion's own 255-question general exam)
